@@ -1,0 +1,6 @@
+{
+  "name": "Pengetahuan dan Pemahaman Umum Gacor Mister Jonas 1",
+  "description": "Platform latihan soal dan simulasi try out SNBT 2027 Pengetahuan dan Pemahaman Umum berbasis dokumen PDF asli dengan narator suara otomatis dan estimasi skor IRT 200-800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

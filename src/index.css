@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  font-family: var(--font-body);
+  background-color: #060b16;
+  color: #f1f5f9;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* GPU-composited animated mechanical neon light wave around active question card */
+@keyframes wave-beam-rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.wave-question-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.35),
+    rgba(59, 130, 246, 0.35),
+    rgba(139, 92, 246, 0.3),
+    rgba(245, 158, 11, 0.35)
+  );
+  box-shadow:
+    0 0 22px -10px rgba(34, 211, 238, 0.38),
+    0 14px 36px -22px rgba(0, 0, 0, 0.85);
+}
+
+.wave-question-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  min-width: 1400px;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(34, 211, 238, 0.95) 36deg,
+    rgba(59, 130, 246, 0.95) 84deg,
+    rgba(139, 92, 246, 0.8) 128deg,
+    rgba(245, 158, 11, 0.92) 172deg,
+    transparent 216deg,
+    rgba(34, 211, 238, 0.55) 288deg,
+    transparent 360deg
+  );
+  animation: wave-beam-rotate 6.5s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.wave-question-card--subtle {
+  box-shadow: 0 10px 26px -20px rgba(0, 0, 0, 0.72);
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.28) 0%,
+    rgba(59, 130, 246, 0.24) 35%,
+    rgba(139, 92, 246, 0.22) 70%,
+    rgba(245, 158, 11, 0.28) 100%
+  );
+}
+
+.wave-question-card--subtle::before {
+  display: none;
+}
+
+.wave-question-card-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1.25rem - 2px);
+  background: linear-gradient(180deg, #0b1427 0%, #091121 100%);
+}
+
+/* Soft outer frame for reading stimulus keeping high legibility */
+.wave-stimulus-frame {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: linear-gradient(180deg, rgba(13, 22, 41, 0.96) 0%, rgba(10, 17, 34, 0.98) 100%);
+  box-shadow: 0 14px 40px -24px rgba(0, 0, 0, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-question-card::before {
+    animation: none;
+  }
+}
+
+/* Dark sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070d1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3357;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2d4c80;
+}
+
+/* Reading typography tweaks for dark background optical compensation */
+.passage-prose {
+  letter-spacing: 0.008em;
+  line-height: 1.85;
+  color: #e2e8f0;
+}
+
+.passage-prose sup {
+  color: #38bdf8;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72em;
+  margin-right: 0.18rem;
+  top: -0.45em;
+}
+
+.passage-prose em {
+  color: #fde68a;
+  font-style: italic;
+}
+
+/* Crisp balanced headlines */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Interactive Flat Panel (75" 4K / large viewport) comfort scaling */
+@media (min-width: 1920px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 2560px) {
+  html {
+    font-size: 21px;
+  }
+}
+
+/* Subtle custom focus rings */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
